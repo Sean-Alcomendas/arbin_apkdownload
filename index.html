@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARBIN</title>
+<style>
+  :root{
+    --bg-deep: #07130d;
+    --bg-mid: #0e2318;
+    --green-glow: #22e08a;
+    --green-bright: #34f0a0;
+    --cream: #eef3ec;
+    --cream-dim: #b9c7bd;
+    --card-line: rgba(238,243,236,0.10);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Segoe UI', system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(120% 80% at 50% -10%, #16382490 0%, transparent 60%),
+      linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 55%, var(--bg-deep) 100%);
+    color:var(--cream);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+
+  /* faint canopy texture, purely CSS, stands in for the eventual background art */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, rgba(52,240,160,0.25) 0%, transparent 60%),
+      radial-gradient(2px 2px at 75% 15%, rgba(52,240,160,0.18) 0%, transparent 60%),
+      radial-gradient(2px 2px at 60% 70%, rgba(52,240,160,0.15) 0%, transparent 60%),
+      radial-gradient(2px 2px at 90% 85%, rgba(52,240,160,0.12) 0%, transparent 60%),
+      radial-gradient(2px 2px at 10% 80%, rgba(52,240,160,0.15) 0%, transparent 60%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .wrap{
+    position:relative;
+    z-index:1;
+    max-width:480px;
+    margin:0 auto;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    padding:0 28px;
+  }
+
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:24px 0;
+  }
+
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-weight:800;
+    letter-spacing:0.5px;
+    font-size:15px;
+  }
+  .logo-mark{
+    width:26px;height:26px;
+    border-radius:8px;
+    background:linear-gradient(135deg, var(--green-bright), #0d7a4e);
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;
+    box-shadow:0 0 16px rgba(52,240,160,0.4);
+  }
+
+  /* hero */
+  .hero{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-end;
+    text-align:center;
+    padding-bottom:8px;
+  }
+
+  .stage{
+    position:relative;
+    width:100%;
+    aspect-ratio: 3 / 4;
+    max-height:52vh;
+    border-radius:28px;
+    margin-top:8px;
+    background:
+      radial-gradient(120% 100% at 50% 20%, rgba(52,240,160,0.16) 0%, transparent 55%),
+      linear-gradient(160deg, #12331f 0%, #0a1c12 100%);
+    border:1px solid var(--card-line);
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .stage-placeholder{
+    color:var(--cream-dim);
+    font-size:13px;
+    letter-spacing:0.5px;
+    text-align:center;
+    padding:0 20px;
+    line-height:1.6;
+  }
+  .stage-placeholder svg{ opacity:0.5; margin-bottom:10px; }
+
+  .badge{
+    margin-top:26px;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:6px 14px;
+    border-radius:999px;
+    background:rgba(52,240,160,0.10);
+    border:1px solid rgba(52,240,160,0.28);
+    color:var(--green-bright);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:1.4px;
+    text-transform:uppercase;
+  }
+
+  h1{
+    margin-top:18px;
+    font-size:clamp(32px, 9vw, 44px);
+    font-weight:900;
+    letter-spacing:1px;
+    line-height:1.05;
+    background:linear-gradient(180deg, #ffffff 0%, var(--green-bright) 120%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  .tagline{
+    margin-top:14px;
+    color:var(--cream-dim);
+    font-size:15px;
+    line-height:1.6;
+    max-width:340px;
+  }
+
+  .cta{
+    margin-top:28px;
+    width:100%;
+    max-width:340px;
+  }
+
+  .btn-download{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+    padding:17px 24px;
+    border-radius:999px;
+    border:none;
+    background:linear-gradient(135deg, var(--green-bright), #14c47a);
+    color:#04140c;
+    font-size:16px;
+    font-weight:800;
+    letter-spacing:0.3px;
+    cursor:pointer;
+    box-shadow:0 8px 30px rgba(34,224,138,0.35);
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-download:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 36px rgba(34,224,138,0.45);
+  }
+  .btn-download:active{ transform:translateY(0); }
+  .btn-download:focus-visible{
+    outline:3px solid var(--green-bright);
+    outline-offset:3px;
+  }
+
+  .sub-link{
+    display:block;
+    text-align:center;
+    margin-top:14px;
+    font-size:12.5px;
+    color:var(--cream-dim);
+    text-decoration:none;
+  }
+  .sub-link span{ color:var(--green-bright); font-weight:700; }
+
+  /* feature strip */
+  .features{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:10px;
+    margin:36px 0 20px;
+  }
+  .feature{
+    background:rgba(238,243,236,0.04);
+    border:1px solid var(--card-line);
+    border-radius:16px;
+    padding:14px 8px;
+    text-align:center;
+  }
+  .feature .icon{ font-size:20px; margin-bottom:6px; display:block; }
+  .feature .label{ font-size:11px; color:var(--cream-dim); line-height:1.4; }
+
+  footer{
+    text-align:center;
+    padding:20px 0 32px;
+    color:rgba(185,199,189,0.5);
+    font-size:11px;
+  }
+
+  @media (max-width:360px){
+    .wrap{ padding:0 20px; }
+    h1{ font-size:30px; }
+  }
+
+  @media (min-width:640px){
+    .wrap{ max-width:520px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <nav>
+    <div class="logo">
+      <span class="logo-mark">♻️</span>
+      ARBIN
+    </div>
+  </nav>
+
+  <div class="hero">
+
+    <div class="stage" id="stage">
+      <div class="stage-placeholder">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="8" height="0" rx="3"/><path/></svg>
+        
+  <img src="ARBIN_LOGO.png" alt="ARbin character" style="width:100%;height:100%;object-fit:cover;">
+
+      </div>
+    </div>
+
+    <span class="badge">Waste Segregation, Gamified</span>
+
+    <h1>ARBIN</h1>
+
+    <p class="tagline">
+      An interactive gamified mobile application that turns sorting your trash into a game worth playing.
+    </p>
+
+    <div class="cta">
+      <button class="btn-download" id="downloadBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+        Download APK
+      </button>
+      <a href="#" class="sub-link">Also available on <span>Google Play</span> soon</a>
+    </div>
+
+  </div>
+
+  <div class="features">
+    <div class="feature">
+      <span class="icon">🎮</span>
+      <span class="label">Play &amp; Learn</span>
+    </div>
+    <div class="feature">
+      <span class="icon">🗑️</span>
+      <span class="label">Sort Correctly</span>
+    </div>
+    <div class="feature">
+      <span class="icon">🌱</span>
+      <span class="label">Earn Rewards</span>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 BinHero. Built for a cleaner tomorrow.
+  </footer>
+
+</div>
+
+<script>
+  // Swap this with your real APK link/path once ready
+  const APK_URL = "https://www.mediafire.com/file/2zmszi40ypa00n9/app-debug.apk/file";
+
+  document.getElementById('downloadBtn').addEventListener('click', () => {
+    const link = document.createElement('a');
+    link.href = APK_URL;
+    link.download = 'BinHero.apk';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  });
+</script>
+
+</body>
+</html>
